@@ -10,3 +10,5 @@ class Matkul(Base):
     kode: Mapped[str] = mapped_column(String(12), unique=True)
     nama: Mapped[str] = mapped_column(Text)
     sks: Mapped[int]
+    # Soal 3.2: kolom baru, boleh kosong
+    deskripsi: Mapped[str | None] = mapped_column(Text)
