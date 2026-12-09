@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from app.database import engine
 from app.models import Matkul
 
-KODE = "IF25-22099"
+KODE = "IF25-22098"
 
 # Soal 2.3: tambah satu mata kuliah; bila sudah ada, tampilkan bahwa data masih tersimpan
 with Session(engine) as db:
@@ -12,5 +12,4 @@ with Session(engine) as db:
         print(f"{KODE} sudah ada di basis data: {ada.nama}")
     else:
         db.add(Matkul(kode=KODE, nama="Pemrograman Web Lanjut", sks=3))
-        db.commit()
         print(f"{KODE} berhasil ditambahkan")
