@@ -1,0 +1,11 @@
+-- =============================================
+-- P12 Bagian 1: Query KRS
+-- Najib Abhinaya, 124140124
+-- =============================================
+
+-- Soal 1.1: buat pengguna dan basis data (dijalankan sebagai postgres)
+-- CREATE USER abin WITH PASSWORD '********';
+-- CREATE DATABASE krs_124140124 OWNER abin;
+-- Lalu dari folder P12-postgresql:
+--   psql -U abin -d krs_124140124 -f schema.sql
+--   psql -U abin -d krs_124140124 -f seed.sql
