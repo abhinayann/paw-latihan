@@ -73,6 +73,7 @@ async def tanya_llm(sistem: str, isi: str) -> Ringkasan:
         "temperature": 0.2,
         "response_format": {"type": "json_object"},
     }
+    konten = None
     try:
         async with httpx.AsyncClient(timeout=60) as klien:
             respons = await klien.post(f"{LLM_BASE_URL.rstrip('/')}/chat/completions", headers=header, json=muatan)
@@ -80,6 +81,12 @@ async def tanya_llm(sistem: str, isi: str) -> Ringkasan:
         konten = respons.json()["choices"][0]["message"]["content"]
         return Ringkasan.model_validate_json(bersihkan_json(konten))
     except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError, ValidationError) as galat:
+        # Catat penyebabnya di terminal server (tanpa kunci API) supaya mudah dilacak
+        print(f"[tanya_llm] gagal: {type(galat).__name__}: {str(galat)[:300]}")
+        if isinstance(galat, httpx.HTTPStatusError):
+            print(f"[tanya_llm] isi respons layanan AI: {galat.response.text[:500]}")
+        if konten is not None:
+            print(f"[tanya_llm] jawaban model: {str(konten)[:500]}")
         # Apa pun yang salah (jaringan, kunci, JSON tidak valid, poin > 3, kategori asing) menjadi 502
         raise HTTPException(status_code=502, detail="Layanan AI gagal memberi ringkasan yang valid. Coba lagi.") from galat
 
